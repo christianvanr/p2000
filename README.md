@@ -14,3 +14,7 @@ Tests: `python3 tests/test_decoder.py`
 
 - `data/capcodes.csv`: http://p2000.bommel.net/cap2csv.php
 - `data/plaatsen.csv`: https://github.com/cyberjunky/RTL-SDR-P2000Receiver-HA (MIT)
+
+## Licentie
+
+De code valt onder de MIT-licentie, zie `LICENSE`. De bestanden in `data/` komen van derden en vallen daar niet onder; zie de bronnen hierboven.
