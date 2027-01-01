@@ -24,6 +24,11 @@ class Test(unittest.TestCase):
         self.assertEqual((b.prio, b.dienst, b.regio, b.plaats, b.voertuigen),
                          ("A2", "Ambulance", "Haaglanden", "Naaldwijk", ["15-126"]))
 
+    def test_groepsadres_telt_niet_als_dienst(self):
+        b = flex("002029569 000120341 000120999", "A2 13341 Rokin 1012 Amsterdam 337")
+        self.assertEqual((b.dienst, b.voertuigen), ("Ambulance", ["13-341"]))
+        self.assertEqual(b.capcodes[0].soort, "groep")
+
     def test_rit_is_geen_voertuig(self):
         b = flex("001220499", "A1 10115 Rit 19932 Brink De Koog")
         self.assertEqual((b.rit, b.voertuigen, b.plaats), ("19932", ["10-115"], "De Koog"))

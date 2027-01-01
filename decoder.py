@@ -128,10 +128,11 @@ class Decoder:
 
     def capcode(self, code):
         kort = code[-7:]
-        if kort in self.capcodes:
-            return Capcode(code, *self.capcodes[kort], "bekend")
+        # Eerst de groepsadressen: de lijst noemt er twee ten onrechte Brandweer.
         if 2029568 <= int(code) <= 2029583:
             return Capcode(code, naam="Tijdelijk groepsadres (FLEX)", soort="groep")
+        if kort in self.capcodes:
+            return Capcode(code, *self.capcodes[kort], "bekend")
         dienst, regio = self.buren.get(kort[:4], ("", ""))
         return Capcode(code, dienst, regio,
                        soort="schatting" if dienst or regio else "onbekend")
